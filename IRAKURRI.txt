@@ -1,0 +1,28 @@
+Webgunea - HTML5 version (made 2026-12-20)
+==========================================
+
+This folder is the old Flash site, made to run in today's browsers without
+the Flash plugin. Each page is a new HTML5 page that plays the original
+movie (.swf) with Ruffle, an open-source Flash player written in
+WebAssembly (folder "ruffle/", MIT/Apache licence). The movies themselves
+are unchanged, so everything looks and moves exactly as before.
+
+Start page: index.html (it opens euskera.html).
+
+This is the Basque-only version: it holds the 280 pages that can be reached
+from the Basque home page. The unpublished English and French pages and
+7 unlinked Basque pages (TokiakItsas1, TokiakLautMen66, TokiakOrde5,
+TokiakOrde13-15-16, TokiakOrde20-21, TokiakOrde22, TokiakOrde33) are left out.
+They are still in the original folders.
+
+How to view it
+--------------
+Browsers do not let Ruffle load movies from a page opened by double-click
+(file://). Use a web server:
+
+  * On a web host: upload the whole folder; nothing else is needed.
+  * On this computer: open a terminal in this folder and run
+        python3 -m http.server 8000
+    then open http://localhost:8000/ in the browser.
+
+The original folders were not touched.

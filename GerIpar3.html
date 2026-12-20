@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GerIpar3</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #FFFFFF; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #movie { width: 500px; height: 600px; max-width: 100vw; max-height: 100vh; aspect-ratio: 500 / 600; }
+  #movie > * { width: 100%; height: 100%; }
+</style>
+<script>
+  // Used by the movie's links (for example the contact window)
+  function openNewWindow(URLtoOpen, windowName, windowFeatures) {
+    window.open(URLtoOpen, windowName, windowFeatures);
+  }
+  window.RufflePlayer = window.RufflePlayer || {};
+  window.RufflePlayer.config = {
+    publicPath: "ruffle/",
+    autoplay: "on",
+    unmuteOverlay: "hidden",
+    splashScreen: false,
+    letterbox: "on",
+    allowScriptAccess: true,
+    openUrlMode: "allow",
+    backgroundColor: "#FFFFFF",
+    quality: "high",
+    warnOnUnsupportedContent: false,
+    showSwfDownload: false
+  };
+</script>
+<script src="ruffle/ruffle.js"></script>
+</head>
+<body>
+<div id="movie"></div>
+<script>
+  window.addEventListener("load", function () {
+    var player = window.RufflePlayer.newest().createPlayer();
+    document.getElementById("movie").appendChild(player);
+    player.ruffle().load({ url: "GerIpar3.swf", base: "." });
+    // Ruffle ignores the very first click on the movie; repeat it once so links answer to one click.
+    var primed = false;
+    player.addEventListener("pointerup", function (e) {
+      if (primed || !e.isTrusted) return;
+      primed = true;
+      var c = player.shadowRoot && player.shadowRoot.querySelector("canvas");
+      if (!c) return;
+      setTimeout(function () {
+        var o = { bubbles: true, cancelable: true, composed: true, clientX: e.clientX, clientY: e.clientY,
+                  screenX: e.screenX, screenY: e.screenY, pointerId: e.pointerId, pointerType: e.pointerType,
+                  isPrimary: true, button: 0, buttons: 1 };
+        c.dispatchEvent(new PointerEvent("pointerdown", o));
+        o.buttons = 0;
+        setTimeout(function () { c.dispatchEvent(new PointerEvent("pointerup", o)); }, 30);
+      }, 30);
+    }, true);
+  });
+</script>
+</body>
+</html>
